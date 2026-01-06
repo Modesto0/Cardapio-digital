@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Menu Zap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topo-app">
+        <div class="banner">
+            <h1>MENU</h1>
+            <p>Escolha seu pedido</p>
+        </div>
+    </header>
+
+    <main id="lista-produtos" class="container-produtos">
+        
+        <div id="promocao">
+            <h2 id="sessao">promoções</h2>
+            <div id="container-promo" class="grade-itens">
+                <p>Carregando...</p>
+            </div>
+        </div>
+
+        <div id="sessao-padrao">
+            <h2 id="sessao">Cardápio</h2>
+            <div id="container-menu" class="grade-itens">
+                <p>Carregando...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="barra-carrinho">
+        <button id="btn-carrinho" onclick="irParaCheckout()">
+            Finalizar pedido (<span id="valor-total">R$ 0,00</span>)
+        </button>
+    </footer>
+
+
+    <div id="tela-checkout" style="display: none;" class="tela-cheia-branca">
+
+        <div class="topo-app">
+            <div class="topo-endereco">
+                <button class="btn-voltar" onclick="voltarParaCardapio()">&#10094;</button>
+                <h2>Área de Finalização</h2>
+            </div>
+        </div>
+
+        <div class="corpo-checkout">
+            <div class="grupo-input">
+                <label>Seu nome <span class="obrigatorio">*</span></label>
+                <input type="text" id="nome" placeholder="Digite seu nome" oninput="verificarCheckout()" class="input-nome">
+            </div>
+
+            <div class="grupo-input">
+                <label>Endereço completo<span class="obrigatorio">*</span></label>
+                <textarea id="endereco" rows="3" placeholder="Rua, número, bairro e cidade" oninput="verificarCheckout()"></textarea>
+            </div>
+
+            <div class="corpo-input">
+                <label>Observação (Opcional)</label>
+                <textarea id="observacao" rows="2" placeholder="Ex: Dividir os pães de queijo em duas sacolas, troco para 50..."></textarea>
+            </div>
+
+            <div class="area-botoes">
+                <button id="btn-copiar" class="btn-final" disabled>Copiar mensagem</button>
+                <button id="btn-whatsApp" class="btn-final whatsapp" disabled>Enviar no whatsapp</button>
+            </div>
+        </div>  
+    </div> 
+
+
+    <div id="janela-modal" class="modal-container" style="display: none;">
+        <div class="modal-box"> 
+            
+            <span class="fechar-modal" onclick="window.fecharModal()">&times;</span>
+
+            <div id="slider-produto" class="slider-container">
+                </div>
+
+            <div class="modal-conteudo">
+                <div class="header-produto">
+                    <h2 id="modal-titulo">Nome do Produto</h2>
+                    <h3 id="modal-preco" class="preco-destaque">R$ 0,00</h3>
+                </div>
+                <p id="modal-desc">Descrição...</p>
+            </div>
+            
+            <div class="modal-footer">
+                <div class="seletor-modal">
+                    <button class="btn-qtd-modal menos" onclick="window.alterarQtdDoModal(-1)">-</button>
+                    <input type="number" id="qtd-modal" class="numero-qtd-modal" value="0" readonly>
+                    <button class="btn-qtd-modal mais" onclick="window.alterarQtdDoModal(1)">+</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module" src="cliente.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Admin</title>
+</head>
+<body>
+    
+    <div id="tela-login"> 
+        <div class="topo-app">
+            <h1>Login</h1>
+        </div>
+
+        <div class="container-login">
+            <div class="box-login">
+                <label>Email</label>
+                <input type="email" id="login-usuario" class="input-admin">
+                
+                <label>Senha</label>
+                <input type="password" id="login-senha" class="input-admin">
+
+                <button class="btn-entrar" onclick="fazerLogin()">
+                    ENTRAR
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="painel-admin" style="display: none;">
+        
+        <div class="topo-app">
+            <div class="top-area-admin">
+                <button class="btn-icone-topo" onclick="abrirConfiguracoes()">&#9881;</button>
+                                <button class="btn-sair" onclick="fazerLogout()">Sair</button>
+                <h2>Controle de Cardápio</h2>
+                <button class="btn-icone-topo" onclick="abrirAdicionarProduto()">&#43; add</button>
+            </div>
+        </div>
+
+        <div id="lista-produtos" class="container-produtos">
+
+            <div id="promocao">
+                <h2 id="sessao">Promoções Ativas</h2>
+                <div class="grade-itens">
+                    </div>
+            </div>
+
+            <div id="secao-padrao">
+                <h2 id="sessao">Cardápio</h2>
+                <div class="grade-itens">
+                    </div>
+            </div>
+        </div>
+
+
+        <div id="modal-adicionar" class="modal-overlay" style="display: none;">
+            <div class="modal-box">
+                <div>
+                    <span class="fechar-modal" onclick="fecharModalAdicionar()">&times;</span>
+                </div>
+                
+                <div class="modal-body">
+                    <label class="label-admin">Fotos do produto</label>
+                    <div class="galeria-conteiner">
+                        <div id="novo-preview-galeria" class="lista-miniaturas"></div>
+                        <label for="novo-input-fotos" class="btn-add-quadrado">
+                            <span>+</span>
+                            <small>Add</small>
+                        </label>
+                        <input type="file" id="novo-input-fotos" multiple style="display: none;" onchange="adicionarFotosGaleria(this, 'novo')">
+                    </div>
+
+                    <label class="label-admin">Nome do Produto</label>
+                    <input type="text" id="novo-nome" class="input-admin" placeholder="Ex: Coxinha">
+
+                    <label class="label-admin">Valor (R$)</label>
+                    <input type="text" id="novo-valor" class="input-admin" placeholder="0,00">
+
+                    <label class="label-admin">Descrição</label>
+                    <textarea id="novo-desc" class="input-admin" rows="3" placeholder="Ingredientes, tamanho..."></textarea>
+
+                    <label class="label-admin">Passo do Contador</label>
+                    <input type="number" id="novo-passo" class="input-admin" value="1">
+                    
+                    <label class="label-admin">Categoria</label>
+                    <div class="seletor-categoria">
+                        <label>
+                            <input type="radio" name="novo-categoria" value="menu" checked>
+                            <span>Cardápio Normal</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="novo-categoria" value="promo">
+                            <span>Promoção</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer-admin">
+                    <button class="btn-salvar-modal" onclick="salvarNovoProduto()">
+                            Cadastrar Produto
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="modal-editar" class="modal-overlay" style="display: none;">
+            <div class="modal-box">
+                <div>
+                    <span class="fechar-modal" onclick="fecharModalEditar()">&times;</span>
+                </div>
+
+                <div class="modal-body">
+                    <label class="label-admin">Fotos do produto</label>
+                    <div class="galeria-conteiner">
+                        <div id="edit-preview-galeria" class="lista-miniaturas"></div>
+                        <label for="edit-input-fotos" class="btn-add-quadrado">
+                            <span>+</span>
+                            <small>Add</small>
+                        </label>
+                        <input type="file" id="edit-input-fotos" multiple style="display: none;" onchange="adicionarFotosGaleria(this, 'edit')">
+                    </div>
+
+                    <label class="label-admin">Nome do Produto</label>
+                    <input type="text" id="edit-nome" class="input-admin">
+
+                    <label class="label-admin">Valor (R$)</label>
+                    <input type="text" id="edit-valor" class="input-admin">
+
+                    <label class="label-admin">Descrição</label>
+                    <textarea id="edit-desc" class="input-admin" rows="3"></textarea>
+
+                    <label class="label-admin">Passo do Contador</label>
+                    <input type="number" id="edit-passo" class="input-admin">
+                    
+                    <label class="label-admin">Categoria</label>
+                    <div class="seletor-categoria">
+                        <label>
+                            <input type="radio" name="edit-categoria" value="menu">
+                            <span>Cardápio Normal</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="edit-categoria" value="promo">
+                            <span>Promoção</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer-admin">
+                    <button class="btn-excluir" onclick="excluirProduto()">
+                        Excluir Produto
+                    </button>
+                    <button class="btn-salvar-modal" onclick="salvarEdicao()">
+                        Confirmar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="modal-config" class="modal-overlay" style="display: none;">
+            <div class="modal-admin-box">
+                <div class="topo-modal">
+                    <div class="topo-conteudo-modal">
+                        <h3 class="titulo-modal">Configurações da conta</h3>
+                        <span class="fechar-modal-config" onclick="fecharConfiguracoes()">&times;</span>
+                    </div>
+                </div>
+
+                <div class="modal-body">
+            
+                    <h4 class="subtitulo-config">Dados de Acesso</h4>
+                    
+                    <label class="label-admin">Nome de Usuário</label>
+                    <input type="text" id="conf-usuario" class="input-admin" placeholder="Ex: admin_lanchonete">
+
+                    <label class="label-admin">E-mail de Recuperação</label>
+                    <input type="email" id="conf-email" class="input-admin" placeholder="seu@email.com">
+
+                    <label class="label-admin">Número WhatsApp (Somente números)</label>
+                    <input type="text" id="conf-whatsapp" class="input-admin" placeholder="87999999999">
+                    
+                    <hr class="divisor-config">
+
+                    <h4 class="subtitulo-config">Trocar Senha</h4>
+                    <small class="texto-ajuda" style="margin-bottom: 10px; display:block;">Deixe em branco se não quiser alterar.</small>
+
+                    <label class="label-admin">Nova Senha</label>
+                    <input type="password" id="conf-senha-nova" class="input-admin" placeholder="Nova senha">
+
+                    <label class="label-admin">Confirmar Nova Senha</label>
+                    <input type="password" id="conf-senha-confirmar" class="input-admin" placeholder="Repita a nova senha">
+
+                    <hr class="divisor-config">
+
+                    <div class="area-validacao">
+                        <h4 class="subtitulo-config" style="color: #333; border-color: #333;">Confirmação Obrigatória</h4>
+                        <label class="label-admin">Digite sua SENHA ATUAL para salvar as alterações:</label>
+                        <input type="password" id="conf-senha-atual" class="input-admin destaque-borda" placeholder="Sua senha atual">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer-admin">
+                    <button class="btn-salvar-modal" onclick="salvarConfiguracoes()">
+                        Salvar alterações
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div> <script type="module" src="admin.js"></script>
+
+</body>
+</html>

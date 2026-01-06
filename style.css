@@ -1,0 +1,657 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: sans-serif; 
+}
+
+body {
+    background-color: #f5f5f5; 
+    padding-bottom: 100px; 
+}
+
+/* Títulos de Seção (Promoção / Cardápio) */
+#sessao {
+    font-size: 20px;
+    width: 100%;
+    background: rgb(70, 70, 70);
+    color: white;
+    border-color: #000000;
+    margin-bottom: 10px;
+    padding: 4px;
+}
+
+/*TOPO DO APP*/
+.topo-app {
+    background: #ff9204;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.topo-endereco {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 15px;
+}
+
+.topo-endereco h2 {
+    margin-left: 20px;
+}
+
+/*LISTA DE PRODUTOS E CARDS*/
+.container-produtos {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.grade-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/*CARD DO PRODUTO*/
+.card-produto {
+    background: rgb(216, 208, 208);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;           
+    align-items: center;     
+    justify-content: space-between; 
+    gap: 10px;
+}
+
+.imagem {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #ddd;
+    flex-shrink: 0;
+}
+
+.info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;  
+}
+
+.titulo {
+    font-weight: bold;
+    font-size: 20px;
+    color: #0f0f0f;
+    margin-bottom: 4px;
+}
+
+.preco {
+    color: hsl(0, 0%, 0%);          
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Controles de Quantidade no Card */
+.quantidade_itens {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.botao_qtd {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: #e0d2d2;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-add {
+    background-color: #25D366; 
+    color: white;
+    border: none;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/*RODAPÉ FLUTUANTE (CLIENTE)*/
+.barra-carrinho {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    padding: 15px;
+    background: linear-gradient(to top, white, transparent);
+    text-align: center;
+    z-index: 100;
+}
+
+#btn-carrinho {
+    background-color: #25D366;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    width: 90%;
+}
+
+/*TELA DE CHECKOUT (ANIMAÇÃO E FORMULÁRIO)*/
+/* Animação de entrada */
+@keyframes deslizarDaDireita {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+#tela-checkout {
+    flex-direction: column;
+    animation: deslizarDaDireita 0.3s ease-out forwards;
+}
+
+.tela-cheia-branca {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: white;
+    z-index: 2000;
+    overflow-y: auto;
+    padding-bottom: 50px;
+}
+
+.btn-voltar {
+    background: transparent;
+    border: 1px solid #ccc;
+    padding: 5px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.corpo-checkout {
+    padding: 20px;
+}
+
+/*Inputs e Textareas Gerais*/
+.grupo-input {
+    margin-bottom: 20px;
+}
+
+.grupo-input label, .corpo-input label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.obrigatorio { color: red; }
+
+.grupo-input input, 
+.grupo-input textarea,
+.corpo-input textarea,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+/* Botões Finais*/
+.area-botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.btn-final {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    background-color: #777; 
+}
+
+.whatsapp {
+    background-color: #25D366; 
+}
+
+.btn-final:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/*ÁREA LOGIN*/
+/*TELA DE LOGIN*/
+.container-login {
+    padding: 20px;
+    margin-top: 50px;
+}
+
+.box-login {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 400px;
+    margin: 10% auto 0;
+    font-weight: bold;
+}
+
+.input-admin {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-entrar {
+    width: 100%;
+    padding: 15px;
+    background-color: green;
+    color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/*PAINEL ADMINISTRATIVO */
+.top-area-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-icone-topo {
+    background: transparent;
+    border: none; 
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: transform 0.2s;
+}
+.btn-icone-topo:hover { transform: scale(1.1); }
+
+/* Switch (Botão de Ligar/Desligar) */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px; height: 22px;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px; width: 16px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider { background-color: #27ae60; }
+input:checked + .slider:before { transform: translateX(18px); }
+
+/* Botões de Ação na Lista (Admin) */
+.acoes-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-editar {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 23%;
+    width: 40px; height: 40px;
+    font-size: 1.2rem;
+    color: #333;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-editar:hover { background-color: #e0e0e0; color: #000; }
+
+/*COMPONENTE MODAL */
+.modal-container, .modal-overlay {
+    display: none;
+    position: fixed;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 2000;
+    align-items: center; 
+    justify-content: center;
+    transition: opacity 0.3s ease;
+}
+
+.modal-container.aberto, 
+.modal-overlay[style*="display: block"], 
+.modal-overlay[style*="display: flex"] {
+    display: flex !important; 
+    opacity: 1;
+}
+
+/* Caixa Branca Padrão */
+.modal-box, .modal-admin-box {
+    background-color: #fff;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90%;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.fechar-modal, .fechar-modal-config {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #000;
+    cursor: pointer;
+    z-index: 2001;
+}
+
+/*MODAL: CLIENTE (DETALHES DO PRODUTO) */
+/* Slider de Imagens */
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 300px;  
+    aspect-ratio: 9 / 16;
+    background-color: #f0f0f0;
+    margin: 40px auto 10px;
+}
+
+.slide {
+    width: 100%; height: 100%;
+    object-fit: contain;  
+    display: none; 
+}
+.slide.atual { display: block; }
+
+.indicadores {
+    position: absolute;
+    bottom: 15px; left: 50%;
+    transform: translateX(-50%); 
+    display: flex;
+    gap: 10px; 
+    z-index: 15;
+}
+
+.dot {
+    height: 10px; width: 10px;
+    background-color: rgba(255, 255, 255, 0.5); 
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+}
+.dot.ativo {
+    background-color: #fff; 
+    transform: scale(1.2); 
+}
+
+/* Conteúdo e Texto */
+.modal-conteudo { margin-left: 10px; margin-right: 10px; }
+
+.header-produto {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 10px;
+}
+#modal-titulo { font-size: 24px; }
+#modal-preco { font-size: 24px; margin-right: 15px; }
+#modal-desc { width: 97%; text-align: justify; }
+
+/* Footer do Modal Cliente (Quantidade) */
+.modal-footer {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
+    padding-bottom: 15px; 
+}
+
+.seletor-modal {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+    background-color: rgb(255, 255, 255); 
+    padding: 5px 15px; 
+    border-radius: 50px; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+    border: 1px solid #eee; 
+}
+
+.btn-qtd-modal {
+    width: 50px; height: 50px;
+    border-radius: 50%; 
+    border: none;
+    background-color: #e0d2d2;
+    color: #333;
+    font-size: 18px; font-weight: bold;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+}
+.btn-qtd-modal:active { background-color: #c0b2b2; }
+.numero-qtd-modal {
+    width: 50px;
+    font-size: 18px; font-weight: bold;
+    text-align: center;
+    border: none; outline: none; background: transparent;
+}
+
+/*MODAL: ADMIN (ADD/EDITAR E CONFIG)*/
+.modal-body {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.label-admin {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+    margin-top: 15px;
+}
+
+/*ESTILO DO BOTÃO SAIR */
+.btn-sair {
+    background-color: #ff4757; 
+    color: white;
+    font-size: 14px;
+    font-weight: 600; 
+    padding: 0 15px;
+    margin-left: 10px; 
+    border: none;
+    border-radius: 6px; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px; 
+}
+
+.btn-sair:hover {
+    background-color: #e84118; 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 8px rgba(232, 65, 24, 0.3); 
+}
+
+.btn-sair:active {
+    transform: translateY(0); 
+    box-shadow: none;
+}
+
+.galeria-conteiner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px dashed #ccc;
+    overflow-x: auto;
+}
+
+.lista-miniaturas { display: flex; gap: 10px; }
+
+.miniatura-box {
+    position: relative;
+    width: 70px; height: 70px;
+    flex-shrink: 0;
+}
+
+.miniatura-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.etiqueta-capa {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    background-color: #27ae60;
+    color: white;
+    font-size: 9px;
+    text-align: center;
+    border-bottom-left-radius: 7px;
+    border-bottom-right-radius: 7px;
+    font-weight: bold;
+    padding: 2px 0;
+}
+
+.btn-add-quadrado {
+    width: 70px; height: 70px;
+    background-color: white;
+    border: 2px dashed #D32F2F;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    color: #D32F2F;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Seletor de Categoria */
+.seletor-categoria {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.seletor-categoria label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* Footer do Modal Admin (Botões Salvar/Excluir) */
+.modal-footer-admin {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn-excluir {
+    background: white;
+    border: 1px solid #D32F2F;
+    color: #D32F2F;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-salvar-modal {
+    background: #27ae60;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+/* --- Estilos Específicos do Modal de Configuração --- */
+.topo-modal {
+    background-color: #ff9204;;
+;
+    color: white;
+    padding: 15px;
+    border-radius: 12px 12px 0 0;
+}
+
+.titulo-modal { margin: 0; font-size: 1.2rem; }
+
+.subtitulo-config {
+    color: #D32F2F;
+    margin-top: 0; margin-bottom: 15px;
+    font-size: 1.1rem;
+    border-left: 4px solid #D32F2F;
+    padding-left: 10px;
+}
+
+.divisor-config {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 25px 0;
+}
