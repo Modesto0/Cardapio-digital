@@ -16,7 +16,6 @@ let numeroWhatsAppLoja = "";
 
 //INTEGRAÇÃO COM O BANCO DE DADOS
 
-
 // Busca o número do Zap salvo no painel admin
 async function buscarConfiguracoes() {
     const { data: config, error } = await supabase
@@ -65,6 +64,7 @@ async function carregarCardapio() {
         const listaImagens = item.imagens || [];
         const capa = listaImagens.length > 0 ? listaImagens[0] : 'https://placehold.co/150?text=Sem+Foto';
 
+        // ATUALIZADO: Agora usa <input> em vez de <span>
         const cardHTML = `
             <div class="card-produto">
                 <div onclick="window.abrirModal(${item.id})">
@@ -78,7 +78,14 @@ async function carregarCardapio() {
 
                 <div class="quantidade_itens">
                     <button class="botao_qtd menos" onclick="window.alterarQtd(${item.id}, -${passo})">–</button>
-                    <span id="qtd-${item.id}">0</span>
+                    
+                    <input type="number" 
+                           class="input-qtd" 
+                           id="qtd-${item.id}" 
+                           value="0" 
+                           min="0"
+                           onchange="window.alterarQtdManual(${item.id}, this.value)">
+
                     <button class="botao_qtd mais" onclick="window.alterarQtd(${item.id}, ${passo})">+</button>
                 </div>
             </div>
@@ -92,7 +99,6 @@ async function carregarCardapio() {
         } 
     });
 
-    // Exibe ou oculta a sessão de promoções
     if (temPromo) {
         sessaoPromo.style.display = "block";
     }else{
@@ -100,8 +106,42 @@ async function carregarCardapio() {
     }
 }
 
-// LÓGICA DO CARRINHO DE COMPRAS
+// LÓGICA DO CARRINHO DE COMPRAS E DIGITAÇÃO MANUAL
 
+// NOVA FUNÇÃO: Quando o usuário digita no input do cardápio
+window.alterarQtdManual = function(idProduto, valorInput) {
+    let novaQtd = parseInt(valorInput);
+
+    // Validação: se não for número ou for negativo, zera
+    if (isNaN(novaQtd) || novaQtd < 0) {
+        novaQtd = 0;
+    }
+
+    carrinho[idProduto] = novaQtd;
+
+    // Garante que o input do cardápio mostre o valor corrigido (caso tenha digitado letra)
+    const inputQtd = document.getElementById(`qtd-${idProduto}`);
+    if (inputQtd) {
+        inputQtd.value = novaQtd;
+    }
+
+    // Se o modal desse produto estiver aberto, atualiza o input dele também
+    if (produtoModalId === idProduto) {
+        const inputModal = document.getElementById('qtd-modal');
+        if (inputModal) inputModal.value = novaQtd;
+    }
+
+    calcularTotal();
+}
+
+// NOVA FUNÇÃO: Quando o usuário digita no input de dentro do Modal
+window.inputManualModal = function(valorInput) {
+    if (produtoModalId) {
+        window.alterarQtdManual(produtoModalId, valorInput);
+    }
+}
+
+// ATUALIZADO: Função dos botões + e -
 window.alterarQtd = function(idProduto, mudanca){
     if(!carrinho[idProduto]){
         carrinho[idProduto] = 0;
@@ -113,12 +153,13 @@ window.alterarQtd = function(idProduto, mudanca){
         carrinho[idProduto] = 0;
     }
 
-    const spanQtd = document.getElementById(`qtd-${idProduto}`)
-    if(spanQtd){
-        spanQtd.innerText = carrinho[idProduto];
+    // Atualiza o input do Cardápio
+    const inputQtd = document.getElementById(`qtd-${idProduto}`)
+    if(inputQtd){
+        inputQtd.value = carrinho[idProduto];
     }
 
-    // Se estiver com o modal aberto, atualiza o input dele também
+    // Atualiza o input do Modal (se estiver aberto)
     if (produtoModalId === idProduto) {
         const inputModal = document.getElementById('qtd-modal');
         if (inputModal) inputModal.value = carrinho[idProduto];
@@ -127,7 +168,7 @@ window.alterarQtd = function(idProduto, mudanca){
     calcularTotal();
 }
 
-// Wrapper para alterar quantidade de dentro do Modal
+// Wrapper para alterar quantidade pelos botões do Modal
 window.alterarQtdDoModal = function(mudanca) {
     if (produtoModalId) {
         const produto = produtosCache.find(p => p.id === produtoModalId);

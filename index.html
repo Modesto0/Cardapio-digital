@@ -92,7 +92,7 @@
             <div class="modal-footer">
                 <div class="seletor-modal">
                     <button class="btn-qtd-modal menos" onclick="window.alterarQtdDoModal(-1)">-</button>
-                    <input type="number" id="qtd-modal" class="numero-qtd-modal" value="0" readonly>
+                    <input type="number" id="qtd-modal" class="numero-qtd-modal" value="0" min="0" onchange="window.inputManualModal(this.value)">
                     <button class="btn-qtd-modal mais" onclick="window.alterarQtdDoModal(1)">+</button>
                 </div>
             </div>
